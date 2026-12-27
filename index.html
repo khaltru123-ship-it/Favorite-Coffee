@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Favorite Coffee</title>
+<link rel="icon" href="img/favicon.png">
+<meta name="claude:search" content="Website kedai Favorite Coffee bergaya aplikasi mobile. Pengunjung bisa melihat foto kedai, daftar menu dan harga, memesan lewat GoFood, chat WhatsApp atau menelepon, membuka Instagram dan petunjuk arah lewat bottom navigation dan bottom sheet.">
+<meta name="description" content="Favorite Coffee. Mampir ke kedai atau pesan lewat GoFood.">
+<meta name="theme-color" content="#231a16">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#231a16;--or:#d3864a;--blue:#c3d6dd;--bg:#f6f0e1;--ink:#231a16;--x:clamp(20px,6vw,88px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171210;--ink:#f6f0e1;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171210;--ink:#f6f0e1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+html.lock{overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:72px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--esp);z-index:11}
+a{color:inherit;text-decoration:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;height:72px;margin-bottom:-72px;display:flex;align-items:center;gap:14px;padding:0 var(--x);color:#fff;transition:.3s}
+.top.on{height:56px;margin-bottom:-56px;background:#231a16eb;backdrop-filter:blur(10px)}
+.logo{font:700 24px/.9 Grandstander,cursive;text-align:center;margin-right:auto}
+.logo small{display:block;font:400 9px/1.6 "Plus Jakarta Sans",sans-serif;letter-spacing:.6em;text-indent:.6em}
+.desk{display:none;gap:28px;font-size:14px;font-weight:600}
+.desk a{padding:6px 0;border-bottom:2px solid transparent}
+.desk [aria-current]{border-color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--or);color:#1d100a;font:800 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:transform .12s,filter .2s}
+.btn:hover{filter:brightness(1.08)}.btn:active,.tabs>*:active{transform:scale(.95)}
+.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.sm{min-height:38px;padding:0 16px;font-size:12px}
+.busy::after{content:"";width:13px;height:13px;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .6s linear infinite}
+section{scroll-snap-align:start;padding:80px var(--x)}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(42px,8vw,92px);max-width:11ch}
+h2{font-size:clamp(28px,5vw,52px);max-width:18ch;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero{position:relative;isolation:isolate;min-height:90vh;min-height:90svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:48px;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 50%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#140c0899,#140c0800 28%,#140c0833 45%,#140c08ee)}
+.hero p{margin-top:16px;max-width:36ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0}
+.grid img,.split img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;border-radius:14px}
+.grid .wide{grid-column:1/-1;aspect-ratio:16/10}
+.dark{background:var(--esp);color:#f6f0e1}.blue{background:var(--blue);color:#231a16}
+.split{display:grid;gap:32px;align-items:center}
+.split img{aspect-ratio:4/5;max-height:620px}
+#menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+footer{background:var(--esp);color:#f6f0e1;padding:40px var(--x);display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.tabs{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);background:var(--esp);color:#cbbdb2;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabs>*{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;background:none;border:0;color:inherit;font:600 11px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:color .2s,transform .12s}
+.tabs>*::before{content:"";position:absolute;top:0;width:0;height:3px;border-radius:3px;background:var(--or);transition:width .25s}
+.tabs [aria-current]{color:var(--or)}.tabs [aria-current]::before{width:28px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:85vh;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow:hidden;transition:transform .22s}
+dialog[open]{display:flex;flex-direction:column;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#140c08a6}
+dialog.out{transform:translateY(100%)!important}
+.head{padding:10px 20px 14px;touch-action:none;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;cursor:grab}
+.head i{grid-column:1/-1;justify-self:center;width:44px;height:5px;border-radius:5px;background:#8887}
+.head h3{font-size:18px;line-height:1.3}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:#8883;color:inherit;font-size:22px;cursor:pointer}
+.body{overflow:auto;overscroll-behavior:contain;display:grid;gap:10px;padding:0 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.body img{width:100%;border-radius:14px}
+@media(min-width:900px){.tabs{display:none}body{padding-bottom:0}.desk{display:flex}.grid{grid-template-columns:repeat(4,1fr)}.grid .wide{aspect-ratio:21/9}.split{grid-template-columns:1fr 1fr}}
+@keyframes up{from{transform:translateY(100%)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto;scroll-snap-type:none}}
+.card{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;padding:0;border:0;border-radius:14px;color:#fff;font:600 13px/1.35 "Plus Jakarta Sans",sans-serif;text-align:left;cursor:pointer;transition:transform .15s}
+.card img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;border-radius:0;transition:scale .5s}
+.card img[alt^=Barista]{object-position:90% 50%}
+.card span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(#0000,#140c08e6)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#ffdcae70,#0000 70%);opacity:0;transition:opacity .25s}
+.card:hover::after,.card:active::after,.card:focus-visible::after{opacity:1}.card:hover img{scale:1.06}
+div.card{cursor:default}.split .card{aspect-ratio:4/5;max-height:620px}
+.rv{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s}.rv.in{opacity:1;translate:none}.card.rv{transition:opacity .6s,translate .6s,transform .15s}
+.btn{transition:transform .15s,filter .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn:not(.alt):hover{box-shadow:0 10px 22px #d3864a59}.btn:active{transform:scale(.95)}
+.desk a:hover,.tabs>:hover,footer a:not(.btn):hover{color:var(--or)}
+.logo img{display:block;height:40px;width:auto}.flogo{height:90px;width:auto}
+.chips{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:3;display:flex;gap:8px;padding:10px 0;background:var(--bg)}
+.chips button{min-height:44px;padding:0 18px;border:1.5px solid #8886;border-radius:99px;background:none;color:inherit;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:.2s}
+.chips button:hover{border-color:var(--or)}.chips [aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1d100a}
+#menu{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.item{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px 14px;border:0;border-radius:18px;background:#fcf9f6;color:#231a16;font:inherit;line-height:1.3;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.item[hidden]{display:none}.item:hover{box-shadow:0 12px 26px #0003}
+.item img{width:100%;height:170px;object-fit:contain;transition:scale .3s}.item:hover img{scale:1.07}
+.item b{font-size:14px}.item span{font-weight:800;font-size:13px;color:#9a4f1c}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(180px circle at var(--x,50%) var(--y,50%),#d3864a4d,#0000 70%)}
+.item:hover::after,.item:active::after,.item:focus-visible::after{opacity:1}
+.body .cupimg{height:240px;object-fit:contain;background:#fcf9f6}.price{font-size:22px}
+.wa{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;background:#25d366;color:#08240f;font-size:14px;font-weight:800;box-shadow:0 8px 22px #0006;transition:transform .15s}
+.wa:hover{transform:translateY(-2px)}.wa:active{transform:scale(.95)}
+footer{padding-bottom:96px}
+@media(min-width:900px){.wa{right:24px;bottom:24px}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l2-5.2A8.5 8.5 0 1121 11.5z"/><path d="M8.5 11.5h0M12.5 11.5h0M16.5 11.5h0"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8a3 4 0 016 0"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h0"/></symbol>
+</svg>
+<header class="top">
+<a class="logo" href="#home"><img src="img/wordmark.png" alt="Favorite Coffee"></a>
+<nav class="desk" aria-label="Utama"><a href="#home" data-s="home">Home</a><a href="#explore" data-s="explore">Explore</a><a href="#order" data-s="order">Order</a><a href="#location" data-s="location">Location</a></nav>
+<a data-link="ig" aria-label="Instagram Favorite Coffee"><svg><use href="#i-ig"/></svg></a>
+<a class="btn sm" data-link="go">Order on GoFood</a>
+</header>
+<main>
+<section class="hero" id="home">
+<img src="img/depan.webp" alt="Tampak depan kedai Favorite Coffee">
+<h1>Find your favorite cup.</h1>
+<p>Mampir ke kedai, atau pesan dari mana saja lewat GoFood.</p>
+<div class="row"><a class="btn" data-link="go">ORDER ON GOFOOD</a><button class="btn alt" data-sheet="quick">Aksi cepat</button></div>
+</section>
+<section id="explore">
+<h2>Diracik di depanmu, dinikmati sesukamu.</h2>
+<p>Duduk di meja kecil kami atau bawa pulang gelasmu.</p>
+<div class="grid">
+<img loading="lazy" src="img/cup.webp" alt="Es kopi dalam gelas berlogo Favorite Coffee">
+<img loading="lazy" src="img/duo.webp" alt="Dua gelas es kopi di meja">
+<img loading="lazy" src="img/bar.webp" alt="Barista meracik minuman">
+<img loading="lazy" src="img/bawa.webp" alt="Segelas es kopi susu di depan counter">
+<img loading="lazy" class="wide" src="img/dalam.webp" alt="Ruang duduk dan counter kayu">
+</div>
+<h2 style="margin-top:56px">Menu kami</h2>
+<div class="chips" role="group" aria-label="Kategori menu"><button data-f="" aria-pressed="true">Semua</button><button data-f="c" aria-pressed="false">Coffee</button><button data-f="n" aria-pressed="false">Non coffee</button></div>
+<div id="menu"></div>
+<p>Harga sesuai daftar menu kedai. Harga di GoFood bisa berbeda.</p>
+<div class="row"><a class="btn" data-link="go">Lihat menu di GoFood</a></div>
+</section>
+<section id="order" class="dark">
+<h2>CRAVING YOUR FAVORITE COFFEE?</h2>
+<p>Order your favorites online and enjoy them wherever you are.</p>
+<div class="row"><a class="btn" data-link="go">ORDER ON GOFOOD</a><button class="btn alt" data-sheet="order">Pilihan pemesanan</button><a class="btn alt" data-link="wa">Chat kami</a></div>
+</section>
+<section id="location" class="split">
+<div><h2>Cari papan bundar kami.</h2><p>Buka petunjuk arah, atau chat kami di WhatsApp.</p>
+<div class="row"><a class="btn" data-link="map">Petunjuk arah</a><a class="btn alt" data-link="wa">Chat kami</a></div></div>
+<img loading="lazy" src="img/papan.webp" alt="Papan Favorite Coffee di tepi jalan">
+</section>
+<section id="social" class="blue">
+<h2>FOLLOW OUR DAILY COFFEE MOMENTS.</h2>
+<p>Stay connected with Favorite Coffee.</p>
+<div class="row"><a class="btn" data-link="ig">FOLLOW ON INSTAGRAM</a></div>
+</section>
+</main>
+<footer><img class="flogo" src="img/logo.png" alt="Favorite Coffee"><a data-link="ig">Instagram</a><a data-link="wa">WhatsApp 0877-5311-9417</a><a class="btn" data-link="go">ORDER ON GOFOOD</a></footer>
+<a class="wa" data-link="wa" aria-label="Chat kami lewat WhatsApp"><svg><use href="#i-chat"/></svg>Chat kami</a>
+<nav class="tabs" aria-label="Navigasi aplikasi">
+<a href="#home" data-s="home"><svg><use href="#i-home"/></svg>Home</a>
+<a href="#explore" data-s="explore"><svg><use href="#i-grid"/></svg>Explore</a>
+<button data-sheet="order" data-s="order" aria-haspopup="dialog"><svg><use href="#i-bag"/></svg>Order</button>
+<a href="#location" data-s="location"><svg><use href="#i-pin"/></svg>Location</a>
+<a data-link="ig" data-s="social"><svg><use href="#i-ig"/></svg>Instagram</a>
+</nav>
+<dialog id="sheet" aria-labelledby="st">
+<div class="head"><i></i><h3 id="st"></h3><button class="x" aria-label="Tutup">×</button></div>
+<div class="body"></div>
+</dialog>
+<template id="t-order">
+<h4>GoFood</h4><p>Order Favorite Coffee melalui GoFood.</p><a class="btn" data-link="go">ORDER ON GOFOOD</a>
+<h4>Chat kami</h4><p>Tanya atau pesan langsung lewat WhatsApp.</p><a class="btn" data-link="wa">CHAT VIA WHATSAPP</a><a class="btn alt" data-link="tel">Telepon</a>
+</template>
+<template id="t-quick">
+<a class="btn" data-link="go">Order Online</a><a class="btn alt" data-link="ig">Instagram</a><a class="btn alt" data-link="wa">Chat WhatsApp</a><a class="btn alt" data-link="map">Directions</a>
+</template>
+<script>
+// Pengaturan klien: ubah tautan dan menu di sini
+// Nomor WhatsApp klien ada di baris ini
+function wa(t){return 'https://wa.me/6287753119417?text='+encodeURIComponent(t)}
+const LINK={wa:wa('Halo Favorite Coffee, saya mau tanya.'),go:'https://gofood.co.id/jakarta/restaurant/favorite-coffee-8d3511f0-08db-40be-90d1-51420b8b9272',ig:'https://www.instagram.com/favoritecoffee__/',tel:'tel:+6287753119417',map:'https://www.google.com/maps/search/?api=1&query=Favorite+Coffee'};
+// Menu: [nama, komposisi, harga (ribuan), c=coffee n=non coffee]. Foto: img/m0.webp dst. sesuai urutan
+const F=i=>`img/m${i}.webp`;
+const MENU=[['Favorite Coffee','Espresso, Milk Creamy, Aren',13,'c'],['Butterscotch Sea Salt','Espresso, Butterscotch Syrup, Milk Creamy, Sea Salt',15,'c'],['Coffee Latte','Espresso, Milk',13,'c'],['Vanilla Latte','Espresso, Milk, Vanilla Syrup',15,'c'],['Caramel Latte','Espresso, Milk, Caramel Syrup',15,'c'],['Hazelnut Latte','Espresso, Milk, Hazelnut Syrup',15,'c'],['Spanish Latte','Espresso, Milk Creamy, SKM',13,'c'],['Mocha Latte','Espresso, Milk, Dark Choco',15,'c'],['Americano','Espresso, Mineral Water',8,'c'],['Cappuccino','Espresso, Steam Milk',13,'c'],['Matcha Espresso','Espresso, Milk, Matcha',17,'c'],['Matcha Latte','Matcha, Milk',15,'n'],['Matcha Sea Salt','Matcha, Milk, Sea Salt',17,'n'],['Matcha Strawberry','Matcha, Milk, Strawberry',17,'n'],['Chocolate','Chocolate, Milk',13,'n'],['Hazelnut Dark Choco','Chocolate, Milk, Hazelnut',17,'n'],['Caramel Dark Choco','Chocolate, Milk, Caramel',17,'n'],['Oreo Shake','Oreo, Milk Creamy',13,'n'],['Strawberry Milk','Strawberry, Milk Creamy',13,'n'],['Lychee Tea','Syrup dan Buah Lychee',13,'n'],['Thai Tea','Tea, Milk, SKM',10,'n']];
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>r.querySelectorAll(q);
+const bind=r=>$$('[data-link]',r).forEach(a=>{const k=a.dataset.link;a.href=LINK[k];if(k!=='tel'){a.target='_blank';a.rel='noopener'}});
+bind(document);
+const s=$('#sheet'),body=$('.body',s),head=$('.head',s);
+function open(title,node){$('#st').textContent=title;body.replaceChildren(node);bind(body);s.showModal();document.documentElement.classList.add('lock')}
+function close(){s.classList.add('out');setTimeout(()=>{s.close();s.classList.remove('out');s.style.transform=''},220)}
+s.addEventListener('close',()=>document.documentElement.classList.remove('lock'));
+s.addEventListener('cancel',e=>{e.preventDefault();close()});
+s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.x'))close()});
+const titles={order:'HOW WOULD YOU LIKE TO ORDER?',quick:'Aksi cepat'};
+$$('[data-sheet]').forEach(b=>b.onclick=()=>open(titles[b.dataset.sheet],$('#t-'+b.dataset.sheet).content.cloneNode(true)));
+MENU.forEach(([n,d,harga,k],i)=>{const b=document.createElement('button'),rp='Rp'+harga+'.000';b.type='button';b.className='item';b.dataset.k=k;b.innerHTML=`<img src="${F(i)}" alt="" loading="lazy"><b>${n}</b><span>${rp}</span>`;b.onclick=()=>open(n,document.createRange().createContextualFragment(`<img class="cupimg" src="${F(i)}" alt="${n}"><p>${d}</p><b class="price">${rp}</b><a class="btn" data-link="go">ORDER ON GOFOOD</a><a class="btn alt" target="_blank" rel="noopener" href="${wa('Halo Favorite Coffee, saya mau pesan '+n+'.')}">Pesan lewat WhatsApp</a>`));fx(b);$('#menu').append(b)});
+$$('[data-f]').forEach(c=>c.onclick=()=>{$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===c));$$('.item').forEach(b=>b.hidden=!!c.dataset.f&&b.dataset.k!==c.dataset.f)});
+let y=null;
+head.onpointerdown=e=>{if(e.target.closest('button'))return;y=e.clientY;head.setPointerCapture(e.pointerId);s.style.transition='none'};
+head.onpointermove=e=>{if(y!==null)s.style.transform=`translateY(${Math.max(0,e.clientY-y)}px)`};
+head.onpointerup=head.onpointercancel=e=>{if(y===null)return;const d=e.clientY-y;y=null;s.style.transition='';d>90?close():s.style.transform=''};
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn[target]');if(a){a.classList.add('busy');setTimeout(()=>a.classList.remove('busy'),900)}});
+const onScroll=()=>$('.top').classList.toggle('on',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$('[data-s]').forEach(n=>n.dataset.s===en.target.id?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current'))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(x=>io.observe(x));
+const fine=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches;
+$$('.grid img,.split>img').forEach(img=>{const grid=img.closest('.grid'),c=document.createElement(grid?'button':'div');c.className='card '+img.className;img.className='';img.replaceWith(c);const t=document.createElement('span');t.textContent=img.alt;c.append(img,t);
+fx(c);
+if(grid){c.type='button';c.onclick=()=>{const f=document.createRange().createContextualFragment('<img alt=""><p>Lihat daftar lengkapnya di bagian Menu, atau pesan lewat GoFood.</p><a class="btn" data-link="go">ORDER ON GOFOOD</a>');const p=f.querySelector('img');p.src=img.src;p.alt=img.alt;open('Favorite Coffee',f)}}});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.08});
+$$('main section:not(.hero)>*').forEach(n=>{n.classList.add('rv');rv.observe(n)});
+function fx(c){c.onpointermove=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');if(fine)c.style.transform=`perspective(900px) rotateX(${(.5-y)*9}deg) rotateY(${(x-.5)*9}deg)`};c.onpointerleave=c.onpointercancel=()=>c.style.transform=''}
+</script>
+</body>
+</html>
